@@ -281,7 +281,6 @@ export const en: Dict = {
   impOdrH: 'Dispute resolution',
   impOdrP1:
     'We are neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board.',
-  impOdrP2: 'EU online dispute resolution platform: https://ec.europa.eu/consumers/odr.',
   privIntro:
     'Short and honest: Voyiant uses no analytics cookies and no advertising trackers. This page describes what data is collected, where it lives and what rights you have.',
   privControllerH: 'Controller',
@@ -294,7 +293,7 @@ export const en: Dict = {
     'Your saved trips live on our server and additionally in your browser. Without an account everything stays local to your device.',
   privBetaH: 'Beta sign-up (website)',
   privBetaP:
-    'The beta form stores your first name, email address, travel purpose and the checkboxes (WHU, product updates). We store no IP addresses and link the sign-up to nothing else.',
+    'The beta form stores your first name, email address, type of travel and the checkboxes (WHU, product updates). We store no IP addresses and link the sign-up to nothing else.',
   privLocalH: 'Storage in your browser',
   privLocalP:
     'Settings, trips and login state live in your browser (localStorage: plan-me-travel-v1, plan-me-travel-refresh-v1, voyiant-site-lang). You can delete them at any time via your browser settings.',

@@ -301,7 +301,6 @@ export const de = {
   impOdrH: 'Streitbeilegung',
   impOdrP1:
     'Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
-  impOdrP2: 'Plattform der EU zur Online-Streitbeilegung: https://ec.europa.eu/consumers/odr.',
   privIntro:
     'Kurz und ehrlich: Voyiant setzt keine Analyse-Cookies und keine Werbe-Tracker ein. Diese Seite beschreibt, welche Daten anfallen, wo sie liegen und welche Rechte du hast.',
   privControllerH: 'Verantwortliche Stelle',
@@ -314,7 +313,7 @@ export const de = {
     'Deine gespeicherten Reisen liegen serverseitig und zusätzlich lokal in deinem Browser. Ohne Konto bleibt alles nur lokal bei dir.',
   privBetaH: 'Beta-Anmeldung (Website)',
   privBetaP:
-    'Das Beta-Formular speichert Vorname, E-Mail-Adresse, Reiseanlass und die Haken (WHU, Produkt-Updates). Wir speichern keine IP-Adressen und verknüpfen die Anmeldung mit nichts anderem.',
+    'Das Beta-Formular speichert Vorname, E-Mail-Adresse, Reiseart und die Haken (WHU, Produkt-Updates). Wir speichern keine IP-Adressen und verknüpfen die Anmeldung mit nichts anderem.',
   privLocalH: 'Speicher in deinem Browser',
   privLocalP:
     'Einstellungen, Reisen und Anmelde-Status liegen in deinem Browser (localStorage: plan-me-travel-v1, plan-me-travel-refresh-v1, voyiant-site-lang). Du kannst sie jederzeit über die Browser-Einstellungen löschen.',
