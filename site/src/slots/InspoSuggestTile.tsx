@@ -7,10 +7,10 @@ import type { ColorToken } from '../data/types'
 /** „Deine Sammlung denkt mit" (Inspiration, gelb): Label, Titel, Text +
  *  Vorschlags-Karten aus demo.suggestions – dieselbe Struktur, die die App
  *  aus der Sammlung liefert. */
-export default function InspoSuggestTile({ color }: { color: ColorToken | null }) {
+export default function InspoSuggestTile({ color, span }: { color: ColorToken | null; span?: number }) {
   const { t } = useT()
   return (
-    <Tile span={7} color={color} style={{ padding: 40, gap: 12, minHeight: 440 }}>
+    <Tile span={span ?? 7} color={color} style={{ padding: 40, gap: 12, minHeight: 440 }}>
       <span className="label">{t('inspoSuggestLabel')}</span>
       <h2 style={{ fontSize: 48, lineHeight: 1.03, maxWidth: 460 }}>
         {t('feat_inspo_suggestions_title')}

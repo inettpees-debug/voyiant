@@ -1,7 +1,8 @@
 // Layout: Seiten werden aus Slot-Listen gerendert, nicht als feste Bäume.
 // Startseite (index) kommt 1:1 aus data/layout.json (raw/layout.json).
-// Die Unterseiten stehen hier im selben Slot-Format als kuratierte Startwerte,
-// exakt nach der visuellen Referenz pages/*.html (Variante J, 13.12.2026).
+// Die Unterseiten stehen hier im selben Slot-Format als kuratierte Startwerte
+// (Fassung „Private Reisen", 23.12.2026): Hero, kurze Kacheln, geblurrte
+// Vorschau (span 12) mit scharfer Beta-Karte darüber.
 // Reihenfolge und Größen kann ein Algorithmus später überschreiben.
 import type { ColorToken, LayoutSlot, UserContext } from './types'
 
@@ -18,85 +19,64 @@ export const indexSlots: LayoutSlot[] = (rawLayout.pages.index as LayoutSlot[]).
   (s) => ({ ...s, color: s.color as ColorToken }),
 )
 
-/** Slot-Liste einer Seite; index aus layout.json, Rest kuratiert nach Referenz. */
+/** Slot-Liste einer Seite; index aus layout.json, Rest kuratiert nach Fassung. */
 export const pageSlots: Record<string, LayoutSlot[]> = {
   index: indexSlots,
 
-  // pages/inspiration.html – Bild-Kacheln: Weinrot-Fläche + Mindesthöhe (Referenz),
-  // Foto füllt oben, Label unten links
+  // /inspiration – Hero, Entdecken, Ortsinfo, Reel-Import, Reisetyp,
+  // Guides, Trend, Vorschau (Inspirations-Board mit 6 Pixel-Bildern)
   inspiration: [
     { slot: 'hero-inspiration', span: 5, color: 'primary' },
-    { slot: 'image', span: 4, asset: 'lissabon', color: 'wine', minH: 560 },
-    { slot: 'image', span: 3, asset: 'kopenhagen', color: 'wine', minH: 271, stack: 'right-rail' },
-    { slot: 'image', span: 3, asset: 'konzert', color: 'wine', minH: 271, stack: 'right-rail' },
-    { slot: 'feature:explorer', span: 3, color: 'white' },
-    { slot: 'image', span: 5, asset: 'amsterdam', color: 'wine', minH: 330 },
-    { slot: 'feature:fame', span: 4, color: 'wine' },
-    { slot: 'image', span: 4, asset: 'barcelona', color: 'wine', minH: 400 },
-    { slot: 'feature:social-import', span: 4, color: 'white', variant: 'insp' },
-    { slot: 'image', span: 4, asset: 'alpen', color: 'wine', minH: 400 },
-    { slot: 'feature:inspo-suggestions', span: 7, color: 'accent' },
-    { slot: 'image', span: 5, asset: 'muenchen', color: 'wine', minH: 440 },
-    { slot: 'image', span: 3, asset: 'stadion', color: 'wine', minH: 300 },
-    { slot: 'feature:preferences', span: 3, color: 'white', variant: 'insp' },
-    { slot: 'image', span: 3, asset: 'berlin', color: 'wine', minH: 300 },
-    { slot: 'feature:place-info', span: 3, color: 'white' },
-    { slot: 'feature:guides', span: 6, color: 'primary', variant: 'insp', assets: ['london', 'paris'] },
-    { slot: 'feature:trend', span: 3, color: 'wine' },
-    { slot: 'image', span: 3, asset: 'london', color: 'wine', minH: 320 },
-    { slot: 'cta-planen', span: 12, color: 'white' },
+    { slot: 'feature:explorer', span: 4, color: 'white' },
+    { slot: 'feature:place-info', span: 3, color: 'accent' },
+    { slot: 'feature:social-import', span: 5, color: 'white', variant: 'insp', assets: ['telefon'] },
+    { slot: 'feature:travel-type', span: 7, color: 'wine' },
+    { slot: 'feature:guides', span: 8, color: 'primary', assets: ['london', 'paris'] },
+    { slot: 'feature:trend', span: 4, color: 'white' },
+    { slot: 'preview', span: 12, color: 'white', variant: 'inspo' },
   ],
 
-  // pages/planen.html
+  // /community (neue Seite, alles Zukunft – die Pill im Hero reicht)
+  community: [
+    { slot: 'hero-community', span: 5, color: 'primary' },
+    { slot: 'community-tips', span: 4, color: 'white' },
+    { slot: 'community-routes', span: 3, color: 'accent' },
+    { slot: 'community-feedback', span: 4, color: 'white' },
+    { slot: 'community-share', span: 5, color: 'wine' },
+    { slot: 'community-travel', span: 3, color: 'white' },
+    { slot: 'preview', span: 12, color: 'white', variant: 'community' },
+  ],
+
+  // /planen – Hero, Wetter, Stoßzeiten, Konflikte, Budget,
+  // Gemeinsam planen (Bald), Reisen dabeihaben (Bald), Vorschau (Tagesplan)
   planen: [
     { slot: 'hero-planen', span: 7, color: 'wine' },
-    { slot: 'day-plan-demo', span: 5, color: 'white' },
-    { slot: 'feature:fixed-anchor', span: 5, color: 'accent' },
-    { slot: 'feature:weather', span: 4, color: 'white', variant: 'planen' },
-    { slot: 'feature:crowds', span: 3, color: 'white' },
-    { slot: 'feature:breaks', span: 3, color: 'white' },
-    { slot: 'feature:clustering', span: 4, color: 'white', variant: 'planen' },
-    { slot: 'feature:home-base', span: 5, color: 'primary' },
-    { slot: 'feature:conflicts', span: 7, color: 'wine' },
-    { slot: 'feature:budget', span: 5, color: 'white' },
-    { slot: 'feature:restrictions', span: 4, color: 'white' },
-    { slot: 'feature:transit', span: 5, color: 'white' },
-    { slot: 'feature:mail-export', span: 3, color: 'accent', variant: 'planen' },
-    { slot: 'feature:group', span: 8, color: 'white', variant: 'planen', assets: ['gruppe'] },
-    { slot: 'cta-buchen', span: 4, color: 'primary' },
+    { slot: 'feature:weather', span: 5, color: 'white' },
+    { slot: 'feature:crowds', span: 4, color: 'white' },
+    { slot: 'feature:conflicts', span: 4, color: 'accent' },
+    { slot: 'feature:budget', span: 4, color: 'white' },
+    { slot: 'feature:group', span: 8, color: 'primary', variant: 'planen', assets: ['gruppe'] },
+    { slot: 'feature:devices', span: 4, color: 'white' },
+    { slot: 'preview', span: 12, color: 'white', variant: 'planen' },
   ],
 
-  // pages/buchen.html
+  // /buchen – Hero (Pill reicht), Trip Pass, Gruppe, Vorschau (Trip-Pass-Karte)
   buchen: [
-    { slot: 'hero-buchen', span: 12, color: 'white' },
-    { slot: 'booking:events', span: 5, color: 'accent', assets: ['ticket'] },
-    { slot: 'booking:tours', span: 4, color: 'white', assets: ['fahne'] },
-    { slot: 'booking:transport', span: 3, color: 'white', assets: ['zug'] },
-    { slot: 'booking:hotel', span: 3, color: 'white', assets: ['bett'] },
-    { slot: 'feature:trip-pass', span: 5, color: 'wine' },
-    { slot: 'feature:group', span: 4, color: 'white', variant: 'buchen', assets: ['gruppe'] },
-    { slot: 'booking:how', span: 3, color: 'white' },
-    { slot: 'booking:in-plan', span: 5, color: 'primary' },
-    { slot: 'booking:pass', span: 4, color: 'white' },
-    { slot: 'cta-beta', span: 12, color: 'accent' },
+    { slot: 'hero-buchen', span: 7, color: 'primary' },
+    { slot: 'feature:trip-pass', span: 5, color: 'wine', assets: ['ticket'] },
+    { slot: 'feature:group', span: 12, color: 'white', variant: 'buchen', assets: ['gruppe'] },
+    { slot: 'preview', span: 12, color: 'white', variant: 'buchen' },
   ],
 
-  // pages/geschaeftsreisen.html – Event-Liste: Datum >= heute, limit 5
+  // /geschaeftsreisen – Hero, Abend, dynamische Event-Liste, Vorschau (Wochenplan)
   geschaeftsreisen: [
     { slot: 'hero-business', span: 7, color: 'primary' },
-    { slot: 'business-calendar', span: 5, color: 'white', assets: ['kalender'] },
-    { slot: 'business-step-termin', span: 3, color: 'white' },
-    { slot: 'business-step-sammeln', span: 5, color: 'white' },
-    { slot: 'business-step-planen', span: 4, color: 'accent' },
-    { slot: 'business-abend', span: 7, color: 'white', assets: ['ticket'] },
-    { slot: 'business-nacht', span: 5, color: 'white', assets: ['koffer'] },
-    { slot: 'event-list', span: 8, color: 'white' },
-    { slot: 'feature:group', span: 4, color: 'white', variant: 'business', assets: ['gruppe'] },
-    { slot: 'whu', span: 5, color: 'primary', variant: 'sub' },
-    { slot: 'blog', span: 7, color: 'wine', assets: ['blog'] },
+    { slot: 'business-abend', span: 5, color: 'accent', assets: ['ticket'] },
+    { slot: 'event-list', span: 12, color: 'white' },
+    { slot: 'preview', span: 12, color: 'white', variant: 'business' },
   ],
 
-  // pages/beta.html
+  // /beta – Hero, Formular, Kostenlos, Echte Reise, Feedback, FAQ, WHU
   beta: [
     { slot: 'hero-beta', span: 7, color: 'primary' },
     { slot: 'beta-form', span: 5, color: 'white', assets: ['ticket'] },
@@ -108,7 +88,7 @@ export const pageSlots: Record<string, LayoutSlot[]> = {
   ],
 }
 
-/** Slots einer Seite (index = layout.json, Rest kuratiert nach Referenz). */
+/** Slots einer Seite (index = layout.json, Rest kuratiert). */
 export function slotsForPage(page: string): LayoutSlot[] {
   return pageSlots[page] ?? []
 }

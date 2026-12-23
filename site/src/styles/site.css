@@ -794,6 +794,22 @@ h1 {
   cursor: default;
 }
 
+/* ---------- Mobil: Nav earlier (5 Links + Button passen ab ~1180px nicht
+   mehr in eine Zeile) ---------- */
+
+@media (max-width: 1200px) {
+  .nav-links {
+    display: none !important;
+  }
+  .nav-burger {
+    display: inline-flex;
+  }
+  /* CTA steckt im Burger-Menü, spart die zweite Zeile (Desktop: sichtbar) */
+  .site-nav > .btn {
+    display: none;
+  }
+}
+
 /* ---------- Mobil: unter 900px ---------- */
 
 @media (max-width: 900px) {
@@ -803,17 +819,6 @@ h1 {
   }
   .hero-h {
     font-size: 48px !important;
-  }
-  .nav-links {
-    display: none !important;
-  }
-  .nav-burger {
-    display: inline-flex;
-  }
-  /* Mobile: CTA steckt im Burger-Menü, spart die zweite Zeile
-     (Desktop: sichtbar – die Regel gehört NUR hierher, Live-Bug) */
-  .site-nav > .btn {
-    display: none;
   }
   .v-container {
     /* Referenz behält 40px Seitenabstand auf allen Breiten */
@@ -844,6 +849,123 @@ h1 {
     position: static;
     transform: rotate(-2deg);
     align-self: flex-start;
+  }
+}
+
+/* ===== Seiten-Vorschau + Beta-Karte (Fassung 23.12.2026) ===== */
+
+/* Vorschau: volle Breite, deutet die spätere App an – reine Deko.
+   Geblurrt, nicht klickbar, nicht per Tastatur erreichbar (inert),
+   für Screenreader ausgeblendet (aria-hidden im Markup). */
+.preview-blur {
+  filter: blur(5px) saturate(0.92);
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+  min-height: 300px;
+}
+
+/* scharfe Beta-Karte über der Vorschau */
+.preview-beta-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  background: var(--weiss);
+  color: var(--text);
+  border-radius: 24px;
+  padding: 30px 34px;
+  box-shadow: 0 24px 48px rgba(16, 17, 20, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(440px, calc(100% - 48px));
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Vorschau-Inhalte: Raster für Szenen/Platzhalter (3 Spalten, mobil 2) */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 340px;
+  align-content: stretch;
+}
+.preview-grid .scene-card {
+  height: 100%;
+  min-height: 158px;
+}
+
+/* neutrale Platzhalterflächen (Community-Vorschau): keine erfundenen
+   Namen, Zitate, Gesichter oder Sterne – nur Flächen */
+.ph-card {
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 158px;
+}
+.ph-line {
+  height: 10px;
+  border-radius: 5px;
+  background: #c9d4e4;
+}
+
+/* Tagesplan + Karte (Planen-Vorschau) */
+.preview-plan {
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+  min-height: 340px;
+  flex-wrap: wrap;
+}
+.preview-plan-rows {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+}
+.preview-map {
+  flex: 1 1 240px;
+  background: var(--soft);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+/* Trip-Pass-Karte (Buchen-Vorschau) */
+.preview-buchen {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Wochenplan mit Kalender (Geschäftsreisen-Vorschau) */
+.preview-week {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+@media (max-width: 700px) {
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .preview-blur {
+    min-height: 320px;
   }
 }
 

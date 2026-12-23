@@ -204,8 +204,7 @@
       "icon": "gruppe",
       "pages": [
         "planen",
-        "buchen",
-        "geschaeftsreisen"
+        "buchen"
       ],
       "roadmap": "Ideen-Pool: Nachreisende"
     },
@@ -275,6 +274,71 @@
       "icon": "berg",
       "pages": [],
       "roadmap": "Ideen-Pool: Wander-/Abenteuerurlaube"
+    },
+    {
+      "id": "community",
+      "status": "soon",
+      "icon": "gruppe",
+      "pages": [
+        "index",
+        "community"
+      ],
+      "roadmap": "Ideen-Pool: Community"
+    },
+    {
+      "id": "tips",
+      "status": "soon",
+      "icon": null,
+      "pages": [
+        "community"
+      ],
+      "roadmap": "Ideen-Pool: Community"
+    },
+    {
+      "id": "routes",
+      "status": "soon",
+      "icon": null,
+      "pages": [
+        "community"
+      ],
+      "roadmap": "Ideen-Pool: Community"
+    },
+    {
+      "id": "plan-feedback",
+      "status": "soon",
+      "icon": null,
+      "pages": [
+        "community"
+      ],
+      "roadmap": "Ideen-Pool: Community"
+    },
+    {
+      "id": "share-tip",
+      "status": "soon",
+      "icon": null,
+      "pages": [
+        "community"
+      ],
+      "roadmap": "Ideen-Pool: Community"
+    },
+    {
+      "id": "travel-type",
+      "status": "soon",
+      "icon": "tempo",
+      "pages": [
+        "inspiration",
+        "community"
+      ],
+      "roadmap": "Ideen-Pool: Reisepräferenzen"
+    },
+    {
+      "id": "devices",
+      "status": "soon",
+      "icon": "koffer",
+      "pages": [
+        "planen"
+      ],
+      "roadmap": "B2: Profil-Sync"
     }
   ]
 }

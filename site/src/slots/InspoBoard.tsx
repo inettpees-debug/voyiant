@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import Tile from '../components/Tile'
 import PixelImage from '../components/PixelImage'
 import { useT } from '../i18n'
+import { cityLabel } from '../i18n/cityLabels'
 import { assets } from '../data'
 import { rankAssets } from '../ranking/select'
 import type { ColorToken, PixelAsset } from '../data/types'
@@ -25,7 +26,7 @@ const COLUMN_2: CardStyle[] = [
 
 /** Inspiration-Board: fünf Pixel-Szenen in zwei gestaffelten Spalten.
  *  Bilder kommen über rankAssets (kuratiert, später per Preferences steuerbar). */
-export default function InspoBoard({ color }: { color: ColorToken | null }) {
+export default function InspoBoard({ color, span }: { color: ColorToken | null; span?: number }) {
   const { t } = useT()
   // kuratierte Reihenfolge = Startwert; rankBy preferences greift später
   const ranked = useMemo(
@@ -49,7 +50,7 @@ export default function InspoBoard({ color }: { color: ColorToken | null }) {
             }}
           >
             <PixelImage asset={asset} />
-            {asset.city && <span className="image-tile-label">{asset.city}</span>}
+            {asset.city && <span className="image-tile-label">{cityLabel(asset.city, t)}</span>}
           </div>
         )
       })}
@@ -58,7 +59,7 @@ export default function InspoBoard({ color }: { color: ColorToken | null }) {
 
   return (
     <Tile
-      span={4}
+      span={span ?? 4}
       rowSpan={2}
       color={color}
       style={{ padding: '0 24px 28px', gap: 16 }}

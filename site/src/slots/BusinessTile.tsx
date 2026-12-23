@@ -5,16 +5,17 @@ import { useT } from '../i18n'
 import { assetById } from '../data'
 import type { ColorToken } from '../data/types'
 
-/** Geschäftsreisen-Kachel: Kalender-Illustration in der Kachel, Chips unten. */
-export default function BusinessTile({ color }: { color: ColorToken | null }) {
+/** Geschäftsreisen-Kachel (Startseite): Kalender-Illustration in der Kachel,
+ *  Chips unten. Breite aus der Slot-Liste. */
+export default function BusinessTile({ color, span }: { color: ColorToken | null; span?: number }) {
   const { t } = useT()
   const kalender = assetById('kalender')
   return (
-    <Tile span={5} color={color} style={{ padding: 40, gap: 14 }}>
+    <Tile span={span ?? 5} color={color} style={{ padding: 40, gap: 14 }}>
       {kalender && (
         <PixelImage
           asset={kalender}
-          style={{ position: 'absolute', top: 28, right: 28 }}
+          style={{ position: 'absolute', top: 28, right: 28, maxWidth: '55%' }}
           width={224}
           height={112}
         />
@@ -29,8 +30,8 @@ export default function BusinessTile({ color }: { color: ColorToken | null }) {
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 'auto' }}>
         <Chip>{t('businessChip1')}</Chip>
         <Chip>{t('businessChip2')}</Chip>
-        {/* TODO Inett prüfen: Nachreisende = Vision (Bald-Kennzeichnung über Chip-Variante) */}
-        <span className="chip chip-wine">{t('businessChipSoon')}</span>
+        {/* Nachreisende = Vision (Chip-Variante Weinrot zeigt „bald") */}
+        <span className="chip chip-wine">{t('businessChip3')}</span>
       </div>
     </Tile>
   )

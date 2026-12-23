@@ -11,7 +11,21 @@ import type { ColorToken } from '../data/types'
 
 type State = 'idle' | 'sending' | 'ok' | 'no-endpoint' | 'error'
 
-/** Beta-Formular (5 Spalten, weiß): Vorname, E-Mail, Anlass, WHU-Haken,
+/**
+ * Auswahlfeld „Wie reist du als Nächstes?": gesendeter Wert ist sprach-
+ * unabhängig (solo/friends/couple/family/semester-abroad/work, Feld
+ * `tripFor` im bestehenden Server-Vertrag), angezeigt wird der i18n-Text.
+ */
+const TRIP_OPTIONS: Array<{ value: string; labelKey: 'betaOptSolo' | 'betaOptFriends' | 'betaOptCouple' | 'betaOptFamily' | 'betaOptSemester' | 'betaOptWork' }> = [
+  { value: 'solo', labelKey: 'betaOptSolo' },
+  { value: 'friends', labelKey: 'betaOptFriends' },
+  { value: 'couple', labelKey: 'betaOptCouple' },
+  { value: 'family', labelKey: 'betaOptFamily' },
+  { value: 'semester-abroad', labelKey: 'betaOptSemester' },
+  { value: 'work', labelKey: 'betaOptWork' },
+]
+
+/** Beta-Formular (5 Spalten, weiß): Vorname, E-Mail, Reiseart, WHU-Haken,
  *  Einwilligung – Versand an VITE_BETA_ENDPOINT. Ohne Endpunkt: ehrlicher
  *  Hinweis, kein Fake-Erfolg (Auftrag; server/ bleibt unangetastet).
  *  Die E-Mail aus dem Startseiten-Hero wird per Router-State vorausgefüllt.
@@ -26,10 +40,9 @@ export default function BetaForm({
   const { t } = useT()
   const location = useLocation()
   const ticket = assetById(assets?.[0])
-  const tripOptions = [t('betaOpt1'), t('betaOpt2'), t('betaOpt3'), t('betaOpt4')]
   const [name, setName] = useState('')
   const [email, setEmail] = useState(() => readEmailFromState(location.state))
-  const [tripIdx, setTripIdx] = useState(0)
+  const [tripFor, setTripFor] = useState(TRIP_OPTIONS[0].value)
   const [whu, setWhu] = useState(false)
   const [consent, setConsent] = useState(false)
   const [state, setState] = useState<State>('idle')
@@ -39,7 +52,7 @@ export default function BetaForm({
     if (!consent || !name || !email) return
     setState('sending')
     const result: BetaResult = await submitBeta(
-      { name, email, tripFor: tripOptions[tripIdx], whu, updates: false },
+      { name, email, tripFor, whu, updates: false },
       betaEndpoint(),
     )
     setState(result.ok ? 'ok' : result.reason === 'no-endpoint' ? 'no-endpoint' : 'error')
@@ -96,18 +109,18 @@ export default function BetaForm({
         <label htmlFor="beta-trip">{t('betaFieldTrip')}</label>
         <select
           id="beta-trip"
-          value={tripIdx}
-          onChange={(e) => setTripIdx(Number(e.target.value))}
+          value={tripFor}
+          onChange={(e) => setTripFor(e.target.value)}
         >
-          {tripOptions.map((opt, i) => (
-            <option key={i} value={i}>
-              {opt}
+          {TRIP_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {t(opt.labelKey)}
             </option>
           ))}
         </select>
         <label className="beta-check">
           <input type="checkbox" checked={whu} onChange={(e) => setWhu(e.target.checked)} />
-          {/* TODO Inett prüfen (früherer Zugang für WHU-Studierende) */}
+          {/* TODO Inett prüfen (früherer Zugang für WHU) */}
           <span>{t('betaOptWhu')}</span>
         </label>
         <label className="beta-check muted">

@@ -23,7 +23,7 @@ export interface FeatureCopy {
   /** Bald-Pill (Status-Abgleich bleibt; Referenz zeigt sie z. B. beim
    *  Trip Pass nicht, obwohl status === 'soon') */
   pill?: boolean
-  /** Bild oben rechts, absolut (Referenz: social-import telefon 104×125) */
+  /** Bild oben rechts, absolut (alt: Handy im Reel-Import) */
   imgTopRight?: { w: number; h: number }
   /** Bild unten rechts, absolut (Referenz: group planen, gruppe 320px) */
   imgBottomRight?: boolean
@@ -39,9 +39,55 @@ export interface FeatureCopy {
 }
 
 export const FEATURE_COPY: Record<string, FeatureCopy> = {
+  // ---------- Inspiration ----------
   'feature:explorer': { titleKey: 'feat_explorer_title', textKey: 'feat_explorer_text', hSize: 24, iconSize: 72 },
   'feature:fame': { titleKey: 'feat_fame_title', textKey: 'feat_fame_text', stat: 'feature', statSize: 64, hSize: 24 },
   'feature:place-info': { titleKey: 'feat_place_info_title', textKey: 'feat_place_info_text', hSize: 24, iconSize: 72 },
+  'feature:social-import|insp': {
+    titleKey: 'feat_social_import_title',
+    textKey: 'feat_social_import_text',
+    hSize: 40,
+    padding: 32,
+    minHeight: 400,
+    imgBottomStatic: { w: 160 },
+  },
+  'feature:social-import': { titleKey: 'feat_social_import_title', textKey: 'feat_social_import_text', hSize: 24 },
+  'feature:travel-type': { titleKey: 'feat_travel_type_title', textKey: 'feat_travel_type_text', hSize: 40, padding: 32 },
+  'feature:guides': { titleKey: 'feat_guides_title', textKey: 'feat_guides_text', hSize: 24 },
+  'feature:trend': { titleKey: 'feat_trend_title', textKey: 'feat_trend_text', hSize: 24, iconSize: 72 },
+  // ---------- Planen ----------
+  'feature:weather': { titleKey: 'feat_weather_title', textKey: 'feat_weather_text', hSize: 24, iconSize: 48 },
+  'feature:crowds': { titleKey: 'feat_crowds_title', textKey: 'feat_crowds_text', hSize: 24 },
+  'feature:conflicts': { titleKey: 'feat_conflicts_title', textKey: 'feat_conflicts_text', hSize: 24 },
+  'feature:budget': { titleKey: 'feat_budget_title', textKey: 'feat_budget_text', hSize: 24 },
+  'feature:group|planen': {
+    titleKey: 'feat_group_title',
+    textKey: 'feat_group_text',
+    hSize: 40,
+    padding: '40px 40px 0',
+    minHeight: 380,
+    imgBottomStatic: { w: 320 },
+  },
+  'feature:devices': { titleKey: 'feat_devices_title', textKey: 'feat_devices_text', hSize: 24, iconSize: 72 },
+  // ---------- Buchen ----------
+  'feature:trip-pass': {
+    titleKey: 'feat_trip_pass_title',
+    textKey: 'feat_trip_pass_text',
+    hSize: 40,
+    iconSize: 120,
+    padding: 40,
+    pill: false,
+  },
+  'feature:group|buchen': {
+    titleKey: 'feat_group_booking_title',
+    textKey: 'feat_group_booking_text',
+    hSize: 40,
+    padding: '40px 40px 0',
+    minHeight: 400,
+    imgBottomStatic: { w: 320 },
+    pill: false,
+  },
+  // ---------- Startseite / alte Konfigurationen (Code bleibt) ----------
   'feature:inspo-board': { titleKey: 'feat_inspo_board_title', textKey: 'feat_inspo_board_text', hSize: 24 },
   'feature:preferences|insp': {
     labelKey: 'feat_preferences_insp_label',
@@ -51,47 +97,13 @@ export const FEATURE_COPY: Record<string, FeatureCopy> = {
     profileChips: true,
   },
   'feature:fixed-anchor': { titleKey: 'feat_fixed_anchor_title', textKey: 'feat_fixed_anchor_text', hSize: 24, iconSize: 72 },
-  'feature:weather|planen': { titleKey: 'feat_weather_title', textKey: 'feat_weather_planen_text', hSize: 24, iconSize: 48 },
-  'feature:crowds': {
-    titleKey: 'feat_crowds_title',
-    textKey: 'feat_crowds_text',
-    stat: 'crowdsPeak',
-    statSize: 40,
-    hSize: 24,
-  },
   'feature:breaks': { titleKey: 'feat_breaks_title', textKey: 'feat_breaks_text', stat: 'breaksConfig', statSize: 40, hSize: 24 },
-  'feature:clustering|planen': { titleKey: 'feat_clustering_title', textKey: 'feat_clustering_planen_text', hSize: 24, iconSize: 48 },
+  'feature:clustering': { titleKey: 'feat_clustering_title', textKey: 'feat_clustering_text', hSize: 24, iconSize: 48 },
   'feature:home-base': { titleKey: 'feat_home_base_title', textKey: 'feat_home_base_text', hSize: 24, iconSize: 72 },
-  'feature:budget': {
-    labelKey: 'budgetLabel',
-    titleKey: 'feat_budget_title',
-    textKey: 'feat_budget_text',
-    hSize: 40,
-    padding: 40,
-    minHeight: 380,
-    budgetTip: true,
-  },
   'feature:restrictions': { titleKey: 'feat_restrictions_title', textKey: 'feat_restrictions_text', hSize: 24, iconSize: 72 },
   'feature:transit': { titleKey: 'feat_transit_title', textKey: 'feat_transit_text', hSize: 24, iconSize: { w: 216, h: 72 } },
-  'feature:mail-export|planen': { titleKey: 'feat_mail_export_title', textKey: 'feat_mail_export_planen_text', hSize: 24, iconSize: 48 },
-  'feature:group|planen': {
-    labelKey: 'feat_group_planen_label',
-    titleKey: 'feat_group_planen_title',
-    textKey: 'feat_group_planen_text',
-    hSize: 40,
-    padding: '40px 40px 0',
-    minHeight: 380,
-    imgBottomStatic: { w: 320 },
-  },
-  'feature:group|buchen': {
-    labelKey: 'bkGroupLabel',
-    titleKey: 'bkGroupTitle',
-    textKey: 'bkGroupText',
-    hSize: 40,
-    padding: '40px 40px 0',
-    minHeight: 400,
-    imgBottomStatic: { w: 320 },
-  },
+  'feature:mail-export': { titleKey: 'feat_mail_export_title', textKey: 'feat_mail_export_text', hSize: 24, iconSize: 48 },
+  'feature:no-paid-rankings': { titleKey: 'feat_no_paid_rankings_title', textKey: 'feat_no_paid_rankings_text', hSize: 24 },
   'feature:group|business': {
     labelKey: 'feat_group_business_label',
     titleKey: 'feat_group_business_title',
@@ -101,28 +113,7 @@ export const FEATURE_COPY: Record<string, FeatureCopy> = {
     imgBottomStatic: { full: true },
   },
   'feature:group': { titleKey: 'feat_group_title', textKey: 'feat_group_text', hSize: 24 },
-  'feature:social-import|insp': {
-    labelKey: 'feat_social_import_insp_label',
-    titleKey: 'feat_social_import_title',
-    textKey: 'feat_social_import_insp_text',
-    hSize: 40,
-    padding: 32,
-    minHeight: 400,
-    imgTopRight: { w: 104, h: 125 },
-  },
-  'feature:social-import': { titleKey: 'feat_social_import_title', textKey: 'feat_social_import_text', hSize: 24 },
-  'feature:trend': { titleKey: 'feat_trend_title', textKey: 'feat_trend_text', hSize: 24, iconSize: 72 },
   'feature:booking': { titleKey: 'feat_booking_title', textKey: 'feat_booking_text', hSize: 24 },
-  'feature:trip-pass': {
-    labelKey: 'tripPassLabel',
-    titleKey: 'feat_trip_pass_title',
-    textKey: 'feat_trip_pass_text',
-    hSize: 40,
-    iconSize: 120,
-    padding: 40,
-    pill: false,
-  },
-  'feature:guides': { titleKey: 'feat_guides_title', textKey: 'feat_guides_text', hSize: 24 },
 }
 
 /** Copy-Auflösung: erst Slot|Variante, dann Slot-Basis. */

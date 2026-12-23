@@ -22,7 +22,21 @@ interface CopyConfig {
 }
 
 const COPY_TILES: Record<string, CopyConfig> = {
-  // Buchen (pages/buchen.html)
+  // Community (pages/community) – Pill im Hero reicht, Kacheln ohne eigene
+  'community-tips': { titleKey: 'commTipsTitle', textKey: 'commTipsText' },
+  'community-routes': { titleKey: 'commRoutesTitle', textKey: 'commRoutesText' },
+  'community-feedback': { titleKey: 'commFeedbackTitle', textKey: 'commFeedbackText' },
+  'community-share': { titleKey: 'commShareTitle', textKey: 'commShareText' },
+  'community-travel': { titleKey: 'commTravelTitle', textKey: 'commTravelText' },
+  // Geschäftsreisen (pages/geschaeftsreisen)
+  'business-abend': {
+    titleKey: 'bizAbendTitle',
+    textKey: 'bizAbendText',
+    hSize: 36,
+    iconSize: 72,
+    padding: 36,
+  },
+  // alte Konfigurationen: Slots nicht mehr in den Listen, Code bleibt
   'booking:events': { titleKey: 'bookingChip1', textKey: 'bkEventsText', iconSize: 96 },
   'booking:tours': { titleKey: 'bkToursTitle', textKey: 'bkToursText', iconSize: 72 },
   'booking:transport': {
@@ -34,17 +48,9 @@ const COPY_TILES: Record<string, CopyConfig> = {
   'booking:how': { titleKey: 'bkHowTitle', textKey: 'bkHowText', padding: 28, stepNum: 1 },
   'booking:in-plan': { titleKey: 'bkInPlanTitle', textKey: 'bkInPlanText', padding: 28, stepNum: 2 },
   'booking:pass': { titleKey: 'bkPassTitle', textKey: 'bkPassText', padding: 28, stepNum: 3 },
-  // Geschäftsreisen (pages/geschaeftsreisen.html)
   'business-step-termin': { titleKey: 'bizStep1Title', textKey: 'bizStep1Text', padding: 28, stepNum: 1 },
   'business-step-sammeln': { titleKey: 'bizStep2Title', textKey: 'bizStep2Text', padding: 28, stepNum: 2 },
   'business-step-planen': { titleKey: 'bizStep3Title', textKey: 'bizStep3Text', padding: 28, stepNum: 3 },
-  'business-abend': {
-    titleKey: 'bizAbendTitle',
-    textKey: 'bizAbendText',
-    hSize: 36,
-    iconSize: 72,
-    padding: 36,
-  },
   'business-nacht': {
     titleKey: 'bizNachtTitle',
     textKey: 'bizNachtText',
@@ -53,7 +59,7 @@ const COPY_TILES: Record<string, CopyConfig> = {
     padding: 36,
   },
   blog: { titleKey: 'blogTitle', textKey: 'blogText', hSize: 36, iconSize: 72, padding: 36, pMax: null },
-  // Beta (pages/beta.html)
+  // Beta (pages/beta)
   'beta-free': { titleKey: 'betaFreeTitle', textKey: 'betaFreeText', statKey: 'betaFreeStat' },
   'beta-trip': { titleKey: 'betaTripTitle', textKey: 'betaTripText', iconSize: 72 },
   'beta-feedback': { titleKey: 'betaFeedbackTitle', textKey: 'betaFeedbackText', iconSize: 72 },

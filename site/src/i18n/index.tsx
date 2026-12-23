@@ -30,6 +30,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    // Meta-Description pro Sprache (index.html liefert die DE-Fassung vor)
+    const meta = document.querySelector('meta[name="description"]')
+    if (meta) meta.setAttribute('content', dicts[lang].metaDescription)
     try {
       localStorage.setItem(STORAGE_KEY, lang)
     } catch {
@@ -42,7 +45,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
       lang,
       setLang: setLangState,
       t: (key, params) => {
-        let text: string = dicts[lang][key] ?? dicts.de[key]
+        // Daten-Keys (z. B. nameKey aus demo.json) sind Strings ohne
+        // Compile-Zwang: unbekannte Keys fallen auf DE bzw. den Key selbst.
+        let text: string = dicts[lang][key] ?? dicts.de[key] ?? String(key)
         if (params) {
           for (const [name, v] of Object.entries(params)) {
             text = text.replaceAll(`{${name}}`, String(v))

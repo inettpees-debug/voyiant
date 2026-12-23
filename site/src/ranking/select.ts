@@ -159,13 +159,22 @@ export function shortEventName(name: string): string {
   return cut.length > 0 ? cut : name
 }
 
-/** Kompaktes Datum für die Event-Liste: "14.–16.01.", eintägig "27.01.". */
-export function formatEventCompact(event: EventItem): string {
+/** Kompaktes Datum für die Event-Liste. Ohne Monate: numerisch deutsch
+ *  („14.01."). Mit Monaten: englische Kurzform („14 Jan"). */
+export function formatEventCompact(event: EventItem, months?: string[]): string {
   const startDay = String(Number(event.start.slice(8, 10)))
   const startMonth = event.start.slice(5, 7)
+  if (months) {
+    const startMon = months[Number(startMonth) - 1]
+    if (!event.end || event.end === event.start) return `${startDay} ${startMon}`
+    const endDay = String(Number(event.end.slice(8, 10)))
+    const endMon = months[Number(event.end.slice(5, 7)) - 1]
+    if (endMon === startMon) return `${startDay}–${endDay} ${startMon}`
+    return `${startDay} ${startMon}–${endDay} ${endMon}`
+  }
   if (!event.end || event.end === event.start) return `${startDay}.${startMonth}.`
   const endDay = String(Number(event.end.slice(8, 10)))
   const endMonth = event.end.slice(5, 7)
-  if (endMonth === startMonth) return `${startDay}.–${endDay}.${endMonth}.`
+  if (endMonth === startMonth) return `${startDay}.–${endDay}.${startMonth}.`
   return `${startDay}.${startMonth}.–${endDay}.${endMonth}.`
 }

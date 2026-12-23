@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import ScrollManager from './components/ScrollManager'
 import Home from './pages/Home'
 import Inspiration from './pages/Inspiration'
+import Community from './pages/Community'
 import Planen from './pages/Planen'
 import Buchen from './pages/Buchen'
 import Geschaeftsreisen from './pages/Geschaeftsreisen'
@@ -26,6 +27,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/inspiration" element={<Inspiration />} />
+              <Route path="/community" element={<Community />} />
               <Route path="/planen" element={<Planen />} />
               <Route path="/buchen" element={<Buchen />} />
               <Route path="/geschaeftsreisen" element={<Geschaeftsreisen />} />

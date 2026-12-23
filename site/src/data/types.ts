@@ -50,18 +50,26 @@ export interface UserContext {
   interests: string[]
 }
 
-/** Demo-/echtes Tagesplan-Segment (buildPlan-kompatibel gedacht). */
+/** Demo-/echtes Tagesplan-Segment (buildPlan-kompatibel gedacht).
+ *  Texte der Site laufen über i18n: nameKey/tagKey zeigen auf i18n-Keys,
+ *  name/tag bleiben als optionale Klartext-Fallbacks (App-Kompatibilität). */
 export interface PlanStop {
   time: string
-  name: string
-  tag: string
-  /** fester Termin => gelber Punkt + gelbe Pill */
+  name?: string
+  tag?: string
+  /** i18n-Key für den Ortsnamen (Site) */
+  nameKey?: string
+  /** i18n-Key für die Tag-Pill (Site) */
+  tagKey?: string
+  /** hervorgehobene Zeile => gelber Punkt + gelbe Pill */
   fixed?: boolean
 }
 
 export interface SamplePlan {
-  dayLabel: string
-  anchor: { time: string; title: string }
+  /** i18n-Key für die Tageszeile (z. B. „Samstag · Kopenhagen") */
+  dayLabelKey: string
+  /** fester Anker (App-Konzept; die Site zeigt ihn nicht mehr) */
+  anchor?: { time: string; title: string }
   stops: PlanStop[]
 }
 
@@ -88,9 +96,16 @@ export interface Profile {
   }
 }
 
+export interface TripPassItem {
+  id: string
+  /** i18n-Key (z. B. „Fr · Zug") */
+  labelKey: string
+}
+
 export interface TripPass {
-  city: string
-  items: string[]
+  /** i18n-Key der Stadt (z. B. „cityKopenhagen") */
+  cityKey: string
+  items: TripPassItem[]
 }
 
 export interface Suggestion {
@@ -194,6 +209,7 @@ export interface LayoutSlot {
 export type PageId =
   | 'index'
   | 'inspiration'
+  | 'community'
   | 'planen'
   | 'buchen'
   | 'geschaeftsreisen'

@@ -5,10 +5,10 @@ import type { ColorToken } from '../data/types'
 /** FAQ-Kachel (Beta, weiß): Label, Titel, vier Frage-Antwort-Zeilen. */
 const QUESTIONS: Array<{ q: 1 | 2 | 3 | 4 }> = [{ q: 1 }, { q: 2 }, { q: 3 }, { q: 4 }]
 
-export default function BetaFaq({ color }: { color: ColorToken | null }) {
+export default function BetaFaq({ color, span }: { color: ColorToken | null; span?: number }) {
   const { t } = useT()
   return (
-    <Tile span={8} color={color} style={{ padding: 36, gap: 12 }}>
+    <Tile span={span ?? 8} color={color} style={{ padding: 36, gap: 12 }}>
       <span className="label">{t('betaFaqLabel')}</span>
       <h2 style={{ fontSize: 36 }}>{t('betaFaqTitle')}</h2>
       <div style={{ display: 'flex', flexDirection: 'column' }}>

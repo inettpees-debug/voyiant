@@ -10,15 +10,17 @@ import type { ColorToken } from '../data/types'
 export default function BusinessCalendar({
   color,
   assets,
+  span,
 }: {
   color: ColorToken | null
   assets?: string[]
+  span?: number
 }) {
   const { t } = useT()
   const kalender = assetById(assets?.[0])
   const days = ['bizCal1', 'bizCal2', 'bizCal3'] as const
   return (
-    <Tile span={5} color={color} style={{ padding: 36, gap: 12 }}>
+    <Tile span={span ?? 5} color={color} style={{ padding: 36, gap: 12 }}>
       {kalender && (
         <PixelImage
           asset={kalender}

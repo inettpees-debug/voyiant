@@ -5,20 +5,22 @@ import { useT } from '../i18n'
 import { assetById } from '../data'
 import type { ColorToken } from '../data/types'
 
-/** Voyiant Guides (Inspiration, Ultramarin, span 6): weiße Bald-Pill, Titel,
- *  Text-Variante und zwei gekippte Guide-Karten (2er-Raster, weißer Rand,
- *  Bild füllt die Karte – Referenz pages/inspiration.html). */
+/** Voyiant Guides (Inspiration, Ultramarin): weiße Bald-Pill, Titel,
+ *  Text und zwei gekippte Guide-Karten (2er-Raster, weißer Rand,
+ *  Bild füllt die Karte). Breite aus der Slot-Liste. */
 export default function GuidesTile({
   color,
+  span,
   assets,
 }: {
   color: ColorToken | null
+  span?: number
   assets?: string[]
 }) {
   const { t } = useT()
   const cards = (assets ?? []).map((id) => assetById(id)).filter((a) => a != null)
   return (
-    <Tile span={6} color={color} style={{ padding: 36, gap: 12 }}>
+    <Tile span={span ?? 6} color={color} style={{ padding: 36, gap: 12 }}>
       <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', height: '100%' }}>
         <div style={{ flex: '1 1 220px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex' }}>
@@ -26,7 +28,7 @@ export default function GuidesTile({
           </div>
           <h2 style={{ fontSize: 48, maxWidth: 240 }}>{t('feat_guides_title')}</h2>
           <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-            {t('feat_guides_insp_text')}
+            {t('feat_guides_text')}
           </p>
         </div>
         <div className="guide-cards">

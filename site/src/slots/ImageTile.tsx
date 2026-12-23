@@ -1,5 +1,7 @@
 import Tile from '../components/Tile'
 import PixelImage from '../components/PixelImage'
+import { useT } from '../i18n'
+import { cityLabel } from '../i18n/cityLabels'
 import { assetById } from '../data'
 import type { ColorToken, LayoutSlot } from '../data/types'
 
@@ -7,6 +9,7 @@ import type { ColorToken, LayoutSlot } from '../data/types'
  *  Fläche (slot.color, Referenz: Weinrot) und Mindesthöhe (slot.minH) kommen
  *  aus der Slot-Liste. Gestapelte Slots (slot.stack) teilen eine Zelle. */
 export default function ImageTile({ slot }: { slot: LayoutSlot }) {
+  const { t } = useT()
   const asset = assetById(slot.asset)
   if (!asset) return null
   return (
@@ -18,7 +21,7 @@ export default function ImageTile({ slot }: { slot: LayoutSlot }) {
       style={{ minHeight: slot.minH }}
     >
       <PixelImage asset={asset} />
-      {asset.city && <span className="image-tile-label">{asset.city}</span>}
+      {asset.city && <span className="image-tile-label">{cityLabel(asset.city, t)}</span>}
     </Tile>
   )
 }

@@ -6,13 +6,15 @@ import type { TKey } from '../i18n/de'
 /** Nav-Einträge als Daten: Route + i18n-Key, keine Texte im JSX. */
 const NAV_ITEMS: Array<{ href: string; key: TKey }> = [
   { href: '/inspiration', key: 'navInspiration' },
+  { href: '/community', key: 'navCommunity' },
   { href: '/planen', key: 'navPlanen' },
   { href: '/buchen', key: 'navBuchen' },
   { href: '/geschaeftsreisen', key: 'navBusiness' },
 ]
 
-/** Navigation: Wortmarke, Links (aktive = weiße Pill), „Zur Beta“ (Weinrot).
- *  Unter 900px: Burger öffnet das Mobile-Menü (in der Referenz noch offen). */
+/** Navigation: Wortmarke, Links (aktive = weiße Pill), „Werde Teil der Beta“
+ *  (Weinrot-Pill). Unter 1200px (fünf Links + Button passen nicht in eine
+ *  Zeile): Burger öffnet das Mobile-Menü, der Beta-Button steckt dort. */
 export default function Nav() {
   const { t } = useT()
   const { pathname } = useLocation()
