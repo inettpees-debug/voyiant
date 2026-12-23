@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { useLocation } from 'react-router-dom'
 import Tile from '../components/Tile'
 import PixelImage from '../components/PixelImage'
 import Button from '../components/Button'
 import { useT } from '../i18n'
 import { assetById } from '../data'
 import { betaEndpoint, submitBeta, type BetaResult } from '../api/beta'
+import { readEmailFromState } from './betaState'
 import type { ColorToken } from '../data/types'
 
 type State = 'idle' | 'sending' | 'ok' | 'no-endpoint' | 'error'
@@ -12,7 +14,8 @@ type State = 'idle' | 'sending' | 'ok' | 'no-endpoint' | 'error'
 /** Beta-Formular (5 Spalten, weiß): Vorname, E-Mail, Anlass, WHU-Haken,
  *  Einwilligung – Versand an VITE_BETA_ENDPOINT. Ohne Endpunkt: ehrlicher
  *  Hinweis, kein Fake-Erfolg (Auftrag; server/ bleibt unangetastet).
- *  Nach erfolgreichem Versand ersetzt der Erfolg das Formular (Referenz). */
+ *  Die E-Mail aus dem Startseiten-Hero wird per Router-State vorausgefüllt.
+ *  Nach erfolgreichem Versand ersetzt die Erfolg das Formular (Referenz). */
 export default function BetaForm({
   color,
   assets,
@@ -21,10 +24,11 @@ export default function BetaForm({
   assets?: string[]
 }) {
   const { t } = useT()
+  const location = useLocation()
   const ticket = assetById(assets?.[0])
   const tripOptions = [t('betaOpt1'), t('betaOpt2'), t('betaOpt3'), t('betaOpt4')]
   const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(() => readEmailFromState(location.state))
   const [tripIdx, setTripIdx] = useState(0)
   const [whu, setWhu] = useState(false)
   const [consent, setConsent] = useState(false)

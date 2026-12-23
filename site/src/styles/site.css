@@ -363,6 +363,32 @@ h1 {
   min-height: 46px;
   border-top: 1px solid var(--plan-line);
 }
+/* Mobil: Tag-Pill wandert unter den Ortsnamen (zweite Zeile, gleiche Spalte),
+   statt den Namen auf 0px zu drücken und darüber zu liegen (Live-Bug). */
+@media (max-width: 600px) {
+  .plan-row {
+    grid-template-columns: 56px 14px minmax(0, 1fr);
+    row-gap: 3px;
+    align-items: start;
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  .plan-row > .plan-time,
+  .plan-row > .plan-dot {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .plan-row > :nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .plan-row > .plan-tag {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: start;
+    font-size: 12px;
+  }
+}
 .plan-time {
   font-family: var(--font-label);
   font-size: 16px;
@@ -384,6 +410,9 @@ h1 {
 }
 
 /* Bild-Kachel: Pixel-Bild füllt die Fläche, Label-Pill unten links */
+/* Bild-Kachel: Pixel-Bild füllt die Fläche, Label-Pill unten links.
+   color explizit: Bild-Kacheln sind Weinrot (color:#fff) – ohne Angabe
+   wäre das Label weiß auf fast-weißem Soft (Live-Bug: „weiß auf Weiß"). */
 .image-tile {
   padding: 0 !important;
 }
@@ -401,7 +430,9 @@ h1 {
   font-size: 15px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: var(--soft);
+  background: var(--weiss);
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(16, 17, 20, 0.18);
   z-index: 2;
 }
 
@@ -452,6 +483,12 @@ h1 {
 }
 .note-card .label {
   font-size: 14px;
+}
+/* Zettel-Text ist dunkel, egal auf welcher Kachel er liegt: ohne diese Regel
+   greift z. B. .tile-wine .label => rosa auf Gelb, fast unsichtbar (Live-Bug). */
+.note-card .label,
+.note-card-static .label {
+  color: inherit;
 }
 .note-card-title {
   font-family: var(--font-heading);
@@ -692,10 +729,6 @@ h1 {
   align-items: center;
   justify-content: center;
 }
-/* Mobile: CTA steckt im Burger-Menü, spart die zweite Zeile */
-  .site-nav > .btn {
-    display: none;
-  }
 .nav-mobile {
   display: none;
   flex-direction: column;
@@ -777,9 +810,40 @@ h1 {
   .nav-burger {
     display: inline-flex;
   }
+  /* Mobile: CTA steckt im Burger-Menü, spart die zweite Zeile
+     (Desktop: sichtbar – die Regel gehört NUR hierher, Live-Bug) */
+  .site-nav > .btn {
+    display: none;
+  }
   .v-container {
     /* Referenz behält 40px Seitenabstand auf allen Breiten */
     padding: 20px 40px 64px;
+  }
+  /* Sonne im Hero: klein und weit in die Ecke gezogen – der Kreis verschwindet
+     nach 60px Tiefe; Label/Überschrift beginnen tiefer und bleiben frei
+     (Live-Bug: 220px-Sonne verdeckte Label + H1 auf 375px). */
+  .hero-sun {
+    width: 120px;
+    height: 120px;
+    top: -60px;
+    right: -60px;
+  }
+  /* gestrichelte Route: Desktop-Deko, auf Mobil nur Rauschen hinterm Text */
+  .hero-route {
+    display: none;
+  }
+  /* absolute Deko-Bilder (z. B. Handy im Reel-Import): auf Mobil in den
+     Fluss, sonst liegen sie über Überschrift/Text (Live-Bug) */
+  .feat-img-abs {
+    position: static !important;
+    margin-bottom: 4px;
+  }
+  /* Termin-Zettel: nicht absolut über Label/Überschrift (Live-Bug), sondern
+     oben in Flussrichtung */
+  .note-card {
+    position: static;
+    transform: rotate(-2deg);
+    align-self: flex-start;
   }
 }
 

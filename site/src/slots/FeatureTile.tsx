@@ -102,6 +102,7 @@ export default function FeatureTile({
       {topRightAsset && (
         <PixelImage
           asset={topRightAsset}
+          className="feat-img-abs"
           width={copy.imgTopRight!.w}
           height={copy.imgTopRight!.h}
           style={{ position: 'absolute', top: 24, right: 20 }}

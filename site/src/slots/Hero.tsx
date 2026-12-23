@@ -1,12 +1,23 @@
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useT } from '../i18n'
 import Button from '../components/Button'
 import Tile from '../components/Tile'
 import type { ColorToken } from '../data/types'
 
 /** Startseiten-Hero: Ultramarin, Viertelkreis-Sonne, gestrichelte Route,
- *  Wartelisten-Formular (CTA führt zur Beta-Seite). */
+ *  Beta-Anmelde-Formular. Die eingegebene E-Mail geht per Router-State an
+ *  /beta (nie in die URL) und füllt dort das Formular vor. */
 export default function Hero({ color }: { color: ColorToken | null }) {
   const { t } = useT()
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    navigate('/beta', { state: { email: email.trim() } })
+  }
+
   return (
     <Tile
       span={8}
@@ -21,6 +32,7 @@ export default function Hero({ color }: { color: ColorToken | null }) {
       <div className="hero-sun" aria-hidden="true" />
       {/* gestrichelte Route mit zwei Punkten (weiß + gelb) */}
       <svg
+        className="hero-route"
         aria-hidden="true"
         width="360"
         height="100"
@@ -46,19 +58,20 @@ export default function Hero({ color }: { color: ColorToken | null }) {
       <p className="muted hero-text" style={{ margin: 0, fontSize: 18, maxWidth: 520 }}>
         {t('heroText')}
       </p>
-      <form
-        className="hero-form"
-        onSubmit={(e) => {
-          e.preventDefault()
-          window.location.hash = '#/beta'
-        }}
-      >
+      {/* Absenden (Enter wie Button) führt zur Beta-Seite; die E-Mail reist
+          im Router-State mit und wird dort vorausgefüllt. */}
+      <form className="hero-form" onSubmit={onSubmit}>
         <label htmlFor="hero-mail" className="visually-hidden">
           {t('heroMailLabel')}
         </label>
-        <input id="hero-mail" type="email" placeholder={t('heroMailPlaceholder')} />
-        {/* CTA ist ein Link zur Beta-Seite (kein Backend – ehrlich, kein Fake-Versand) */}
-        <Button as="a" href="#/beta" variant="accent" size="lg">
+        <input
+          id="hero-mail"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={t('heroMailPlaceholder')}
+        />
+        <Button variant="accent" size="lg" type="submit">
           {t('heroCta')}
         </Button>
       </form>

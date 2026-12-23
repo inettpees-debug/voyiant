@@ -3,6 +3,7 @@ import { LangProvider } from './i18n'
 import SkyBackground from './components/SkyBackground'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
+import ScrollManager from './components/ScrollManager'
 import Home from './pages/Home'
 import Inspiration from './pages/Inspiration'
 import Planen from './pages/Planen'
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <LangProvider>
       <HashRouter>
+        <ScrollManager />
         <div className="v-root">
           <SkyBackground />
           <div className="v-container">
