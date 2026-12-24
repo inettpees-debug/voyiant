@@ -164,30 +164,32 @@ export default function PagePreview({
       span={span ?? 12}
       color={color}
       className="preview-tile"
-      style={{ padding: '40px 40px 48px' }}
+      style={{ padding: '36px 40px 40px' }}
     >
-      <div className="preview-blur" aria-hidden="true" inert={true}>
-        {cfg.render(t)}
-      </div>
-      <div className="preview-beta-card">
-        <h2 style={{ fontSize: 36, lineHeight: 1.03 }}>{t(cfg.titleKey)}</h2>
-        <p className="muted" style={{ margin: 0, fontSize: 15, lineHeight: 1.5 }}>
-          {t(cfg.textKey)}
-        </p>
-        <Button
-          as="a"
-          href="#/beta"
-          variant="accent"
-          style={{
-            alignSelf: 'flex-start',
-            height: 48,
-            padding: '0 22px',
-            fontSize: 15,
-            fontWeight: 700,
-          }}
-        >
-          {t('navBeta')}
-        </Button>
+      <div className="preview-stage">
+        <div className="preview-blur" aria-hidden="true" inert={true}>
+          {cfg.render(t)}
+        </div>
+        <div className="preview-beta-card">
+          <h2 style={{ fontSize: 36, lineHeight: 1.03 }}>{t(cfg.titleKey)}</h2>
+          <p className="muted" style={{ margin: 0, fontSize: 15, lineHeight: 1.5 }}>
+            {t(cfg.textKey)}
+          </p>
+          <Button
+            as="a"
+            href="#/beta"
+            variant="accent"
+            style={{
+              alignSelf: 'flex-start',
+              height: 48,
+              padding: '0 22px',
+              fontSize: 15,
+              fontWeight: 700,
+            }}
+          >
+            {t('navBeta')}
+          </Button>
+        </div>
       </div>
     </Tile>
   )

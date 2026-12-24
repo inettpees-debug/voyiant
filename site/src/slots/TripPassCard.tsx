@@ -26,11 +26,19 @@ export default function TripPassCard({ titleSize = 30 }: { titleSize?: number })
         boxSizing: 'border-box',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'baseline',
+          gap: 12,
+          flexWrap: 'wrap',
+        }}
+      >
         <span className="note-card-title" style={{ fontSize: titleSize }}>
           {t(tripPass.cityKey as TKey)}
         </span>
-        <span className="label" style={{ fontSize: 15, color: 'var(--ultramarin)', whiteSpace: 'nowrap' }}>
+        <span className="label" style={{ fontSize: 15, color: 'var(--ultramarin)' }}>
           {t('tripPassLabel')}
         </span>
       </div>

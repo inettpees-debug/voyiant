@@ -96,6 +96,7 @@ h1 {
   display: flex;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap; /* schmale Kacheln: Pill wandert unter den Text statt zu drängen */
   font-family: var(--font-label);
   font-size: 16px;
   font-weight: 500;
@@ -808,6 +809,14 @@ h1 {
   .site-nav > .btn {
     display: none;
   }
+  /* Sonne im Hero: bei schmaleren Kacheln reicht der Kreis weniger tief,
+     die Überschrift bleibt frei (1024px-Live-Befund). */
+  .hero-sun {
+    width: 160px;
+    height: 160px;
+    top: -55px;
+    right: -55px;
+  }
 }
 
 /* ---------- Mobil: unter 900px ---------- */
@@ -819,6 +828,11 @@ h1 {
   }
   .hero-h {
     font-size: 48px !important;
+  }
+  /* Volle-Breite-Kacheln (z. B. Buchen der Startseite): 56px bleiben auf
+     279px Inhalt zu breit für lange Wörter wie „Everything" (EN-Befund) */
+  .h-56 {
+    font-size: 34px;
   }
   .v-container {
     /* Referenz behält 40px Seitenabstand auf allen Breiten */
@@ -856,13 +870,18 @@ h1 {
 
 /* Vorschau: volle Breite, deutet die spätere App an – reine Deko.
    Geblurrt, nicht klickbar, nicht per Tastatur erreichbar (inert),
-   für Screenreader ausgeblendet (aria-hidden im Markup). */
+   für Screenreader ausgeblendet (aria-hidden im Markup).
+   Die Bühne gibt der Beta-Karte garantiert Platz (Karte bleibt
+   vollständig sichtbar, ohne die Vorschau unnötig hoch zu machen). */
+.preview-stage {
+  position: relative;
+  min-height: 380px;
+}
 .preview-blur {
   filter: blur(5px) saturate(0.92);
   opacity: 0.85;
   pointer-events: none;
   user-select: none;
-  min-height: 300px;
 }
 
 /* scharfe Beta-Karte über der Vorschau */
@@ -880,7 +899,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: min(440px, calc(100% - 48px));
+  width: min(440px, 100%);
   text-align: left;
   box-sizing: border-box;
 }
@@ -964,8 +983,9 @@ h1 {
   .preview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .preview-blur {
-    min-height: 320px;
+  .preview-stage {
+    /* genug Raum für die (höchste) Beta-Karte, ohne unnötig hoch */
+    min-height: 420px;
   }
 }
 
