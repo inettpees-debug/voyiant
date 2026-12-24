@@ -269,13 +269,13 @@ export const en: Dict = {
   cityMuenchen: 'Munich',
   cityKoeln: 'Cologne',
   cityAlpen: 'Alps',
-  // Imprint & privacy (drafts, not legal advice)
+  // Imprint & privacy (details provided 24 Dec 2026; not legal advice)
   impIntro: 'Information pursuant to § 5 DDG (German Digital Services Act)',
   impProviderH: 'Provider',
-  impProviderName: 'TODO – full name of the provider.',
-  impProviderAddress: 'TODO – street, house number, postal code, city, country.',
+  impProviderName: 'Voyiant i.G. · Inett Pees',
+  impProviderAddress: 'Hellenstr. 48, 56179 Vallendar, Germany',
   impContactH: 'Contact',
-  impContactEmail: 'TODO – email address (e.g. hello@voyiant.com).',
+  impContactEmail: 'inettpees@gmail.com',
   impResponsibleH: 'Responsible for content pursuant to § 18 (2) MStV',
   impResponsibleP: 'The provider (see above).',
   impOdrH: 'Dispute resolution',
@@ -285,7 +285,7 @@ export const en: Dict = {
     'Short and honest: Voyiant uses no analytics cookies and no advertising trackers. This page describes what data is collected, where it lives and what rights you have.',
   privControllerH: 'Controller',
   privControllerP:
-    'Voyiant – see the imprint for details. TODO – fill in before launch (name, address, email).',
+    'Voyiant i.G. · Inett Pees · Hellenstr. 48, 56179 Vallendar, Germany · Email: inettpees@gmail.com (see the imprint for details).',
   privAccountH: 'Account and trips (app)',
   privAccountP1:
     'When you create an account we store your email address and your password – the password only as a scrypt hash, never in plain text.',
@@ -293,7 +293,7 @@ export const en: Dict = {
     'Your saved trips live on our server and additionally in your browser. Without an account everything stays local to your device.',
   privBetaH: 'Beta sign-up (website)',
   privBetaP:
-    'The beta form stores your first name, email address, type of travel and the checkboxes (WHU, product updates). We store no IP addresses and link the sign-up to nothing else.',
+    'The beta form stores your first name, email address, type of travel and the WHU checkbox. We store no IP addresses and link the sign-up to nothing else.',
   privLocalH: 'Storage in your browser',
   privLocalP:
     'Settings, trips and login state live in your browser (localStorage: plan-me-travel-v1, plan-me-travel-refresh-v1, voyiant-site-lang). You can delete them at any time via your browser settings.',
@@ -306,7 +306,7 @@ export const en: Dict = {
   privRightsH: 'Your rights',
   privRightsP1:
     'You have the right to access, rectification, erasure, restriction of processing, data portability and objection.',
-  privRightsP2: 'For that and to withdraw consent (e.g. the beta sign-up): TODO – add an email address. We respond promptly.',
+  privRightsP2: 'For that and to withdraw consent (e.g. the beta sign-up): inettpees@gmail.com. We respond promptly.',
   privComplaintH: 'Right to lodge a complaint',
   privComplaintP: 'You may lodge a complaint with a data protection supervisory authority.',
   privRetentionH: 'Retention',

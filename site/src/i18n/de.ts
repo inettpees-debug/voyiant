@@ -288,16 +288,17 @@ export const de = {
   cityMuenchen: 'München',
   cityKoeln: 'Köln',
   cityAlpen: 'Alpen',
-  // Impressum & Datenschutz (Entwürfe, kein Rechtsrat – TODO Inett prüfen:
-  // Platzhalter Name/Anschrift/E-Mail vor dem Livegang ausfüllen lassen)
+  // Impressum & Datenschutz (Angaben von Inett, 24.12.2026; kein Rechtsrat)
   impIntro: 'Angaben gemäß § 5 DDG',
   impProviderH: 'Anbieter',
-  impProviderName: 'TODO – Vollständiger Name des Anbieters.', // TODO Inett prüfen
-  impProviderAddress: 'TODO – Straße, Hausnummer, PLZ, Ort, Land.', // TODO Inett prüfen
+  impProviderName: 'Voyiant i.G. · Inett Pees',
+  impProviderAddress: 'Hellenstr. 48, 56179 Vallendar, Deutschland',
   impContactH: 'Kontakt',
-  impContactEmail: 'TODO – E-Mail-Adresse (z. B. hallo@voyiant.com).', // TODO Inett prüfen
+  impContactEmail: 'inettpees@gmail.com',
   impResponsibleH: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
   impResponsibleP: 'Der Anbieter (siehe oben).',
+  // Streitbeilegung: § 36 VBSG-Aussage (nicht verpflichtet, nicht bereit);
+  // der Absatz zur EU-ODR-Plattform ist entfallen (Plattform 2025 eingestellt)
   impOdrH: 'Streitbeilegung',
   impOdrP1:
     'Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
@@ -305,7 +306,7 @@ export const de = {
     'Kurz und ehrlich: Voyiant setzt keine Analyse-Cookies und keine Werbe-Tracker ein. Diese Seite beschreibt, welche Daten anfallen, wo sie liegen und welche Rechte du hast.',
   privControllerH: 'Verantwortliche Stelle',
   privControllerP:
-    'Voyiant – Angaben siehe Impressum. TODO – vor dem Livegang ausfüllen (Name, Anschrift, E-Mail).', // TODO Inett prüfen
+    'Voyiant i.G. · Inett Pees · Hellenstr. 48, 56179 Vallendar, Deutschland · E-Mail: inettpees@gmail.com (Angaben siehe Impressum).',
   privAccountH: 'Konto und Reisen (App)',
   privAccountP1:
     'Wenn du ein Konto anlegst, speichern wir deine E-Mail-Adresse und dein Passwort – das Passwort ausschließlich als scrypt-Hash, nie im Klartext.',
@@ -313,7 +314,7 @@ export const de = {
     'Deine gespeicherten Reisen liegen serverseitig und zusätzlich lokal in deinem Browser. Ohne Konto bleibt alles nur lokal bei dir.',
   privBetaH: 'Beta-Anmeldung (Website)',
   privBetaP:
-    'Das Beta-Formular speichert Vorname, E-Mail-Adresse, Reiseart und die Haken (WHU, Produkt-Updates). Wir speichern keine IP-Adressen und verknüpfen die Anmeldung mit nichts anderem.',
+    'Das Beta-Formular speichert Vorname, E-Mail-Adresse, Reiseart und den WHU-Haken. Wir speichern keine IP-Adressen und verknüpfen die Anmeldung mit nichts anderem.',
   privLocalH: 'Speicher in deinem Browser',
   privLocalP:
     'Einstellungen, Reisen und Anmelde-Status liegen in deinem Browser (localStorage: plan-me-travel-v1, plan-me-travel-refresh-v1, voyiant-site-lang). Du kannst sie jederzeit über die Browser-Einstellungen löschen.',
@@ -327,7 +328,7 @@ export const de = {
   privRightsP1:
     'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.',
   privRightsP2:
-    'Dazu und zum Widerruf deiner Einwilligung (z. B. der Beta-Anmeldung): TODO – E-Mail eintragen. Wir antworten zeitnah.', // TODO Inett prüfen
+    'Dazu und zum Widerruf deiner Einwilligung (z. B. der Beta-Anmeldung): inettpees@gmail.com. Wir antworten zeitnah.',
   privComplaintH: 'Beschwerderecht',
   privComplaintP: 'Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren.',
   privRetentionH: 'Aufbewahrung',
