@@ -172,7 +172,7 @@ export const de = {
   betaSubmit: 'Werde Teil der Beta',
   betaSuccess: 'Du bist dabei!',
   betaSuccessText:
-    'Wir melden uns, sobald dein Platz frei ist. Bis dahin: Sammle schon mal, was dich reizt!',
+    'Bitte bestätige deine E-Mail-Adresse in deinem Postfach – dann melden wir uns, sobald dein Platz frei ist. Bis dahin: Sammle schon mal, was dich reizt!',
   betaBackHome: 'Zurück zur Startseite',
   betaFreeStat: '0 €',
   betaNoEndpoint:

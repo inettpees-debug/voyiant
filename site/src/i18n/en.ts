@@ -158,7 +158,7 @@ export const en: Dict = {
   betaSubmit: 'Join the beta',
   betaSuccess: 'You are in!',
   betaSuccessText:
-    "We'll be in touch as soon as your spot is ready. Until then: start collecting what excites you!",
+    "Please confirm your email address in your inbox – then we'll be in touch as soon as your spot is ready. Until then: start collecting what excites you!",
   betaBackHome: 'Back to the homepage',
   betaFreeStat: '0 €',
   betaNoEndpoint:

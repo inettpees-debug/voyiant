@@ -1,0 +1,24 @@
+// Uptime-Monitor (Cloudflare Worker mit Cron-Trigger). Deployment:
+//   cd monitor && npx wrangler kv namespace create MONITOR_KV
+//   (Namespace-Id unten eintragen), dann:
+//   npx wrangler secret put BREVO_API_KEY && npx wrangler deploy
+// Cron: alle 5 Minuten; free tier reicht (288 Läufe/Tag << 100k).
+{
+  "name": "voyiant-monitor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "MONITOR_KV",
+      // Nach `npx wrangler kv namespace create MONITOR_KV` hier die Id eintragen
+      "id": "TODO_KV_NAMESPACE_ID"
+    }
+  ],
+  "vars": {
+    // Empfänger der Ausfall-Mail (öffentliche Impressum-Adresse)
+    "ALERT_TO": "inettpees@gmail.com"
+  }
+}

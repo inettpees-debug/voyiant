@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { makeRateLimiter, readSignup } from './beta'
+import { makeRateLimiter, readSignup, makeToken, decideOnKnown } from './beta'
 
 describe('readSignup', () => {
   it('accepts a well-formed signup and normalizes name/email', () => {
@@ -72,5 +72,24 @@ describe('makeRateLimiter', () => {
     expect(rl.allow('ip')).toBe(false) // still blocked (99 - 0 < 100)
     t = 100
     expect(rl.allow('ip')).toBe(true) // first hit expired
+  })
+})
+
+describe('makeToken (Double-Opt-in)', () => {
+  it('erzeugt URL-sicheres Hex aus dem injizierten Zufall', () => {
+    const fixed = Buffer.from('0123456789abcdef'.repeat(3), 'hex')
+    expect(makeToken(() => fixed)).toMatch(/^[0-9a-f]{48}$/)
+  })
+
+  it('zwei Token aus echtem Zufall unterscheiden sich', () => {
+    expect(makeToken()).not.toBe(makeToken())
+  })
+})
+
+describe('decideOnKnown (erneute Anmeldung)', () => {
+  it('confirmed bleibt still, pending und unsubscribed bekommen erneut eine Mail', () => {
+    expect(decideOnKnown('confirmed')).toBe('silent')
+    expect(decideOnKnown('pending')).toBe('resend')
+    expect(decideOnKnown('unsubscribed')).toBe('resend')
   })
 })
