@@ -7,12 +7,15 @@ import { betaRouter } from './routes/beta'
 
 const app = express()
 
+// Caddy runs on the same VM and forwards the client IP in X-Forwarded-For.
+// Trusting only loopback makes req.ip the real visitor (beta rate limiter),
+// while direct callers cannot spoof the header. If api.voyiant.com ever goes
+// orange-cloud at Cloudflare, its proxy ranges must be trusted as well.
+app.set('trust proxy', 'loopback')
+
 // CORS allowlist from CORS_ORIGINS (comma-separated). Defaults cover local
 // dev (vite 5173 + preview 4173); production sets the voyiant.com origins on
-// the VM (deploy/SETUP.md). No `trust proxy`: api.voyiant.com stays DNS-only
-// at Cloudflare, so req.ip is the real client IP and the beta rate limiter
-// works as-is. If the domain ever goes orange-cloud, enable trust proxy
-// THEN (otherwise the limiter would count the proxy, not the client).
+// the VM (deploy/SETUP.md).
 const corsOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://localhost:4173')
   .split(',')
   .map((s) => s.trim())
