@@ -293,7 +293,14 @@ export const en: Dict = {
     'Your saved trips live on our server and additionally in your browser. Without an account everything stays local to your device.',
   privBetaH: 'Beta sign-up (website)',
   privBetaP:
-    'The beta form stores your first name, email address, type of travel and the WHU checkbox. We store no IP addresses and link the sign-up to nothing else.',
+    'The beta form stores your first name, email address, type of travel and the WHU checkbox. We store no IP addresses in the database and link the sign-up to nothing else. To prevent abuse, the server counts sign-ups per IP address, but only temporarily in memory.',
+  privBetaP2:
+    'After signing up you receive an email asking you to confirm your address. The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time via the unsubscribe link in the email or by contacting us.',
+  privProcessorsH: 'Service providers (server and email)',
+  privProcessorsP1:
+    'Our server is located in Germany at Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. It holds accounts, saved trips and beta sign-ups.',
+  privProcessorsP2:
+    'We send beta emails via Brevo, 17 rue de Salneuve, 75017 Paris, France. For this, Brevo receives your first name, your email address and the content of the email.',
   privLocalH: 'Storage in your browser',
   privLocalP:
     'Settings, trips and login state live in your browser (localStorage: plan-me-travel-v1, plan-me-travel-refresh-v1, voyiant-site-lang). You can delete them at any time via your browser settings.',

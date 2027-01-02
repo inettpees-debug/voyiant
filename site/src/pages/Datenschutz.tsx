@@ -6,7 +6,8 @@ import LegalPage, { type LegalSection } from './LegalPage'
 const SECTIONS: LegalSection[] = [
   { headingKey: 'privControllerH', paragraphKeys: ['privControllerP'] },
   { headingKey: 'privAccountH', paragraphKeys: ['privAccountP1', 'privAccountP2'] },
-  { headingKey: 'privBetaH', paragraphKeys: ['privBetaP'] },
+  { headingKey: 'privBetaH', paragraphKeys: ['privBetaP', 'privBetaP2'] },
+  { headingKey: 'privProcessorsH', paragraphKeys: ['privProcessorsP1', 'privProcessorsP2'] },
   { headingKey: 'privLocalH', paragraphKeys: ['privLocalP'] },
   { headingKey: 'privThirdPartyH', paragraphKeys: ['privThirdPartyP1', 'privThirdPartyP2', 'privThirdPartyP3'] },
   { headingKey: 'privRightsH', paragraphKeys: ['privRightsP1', 'privRightsP2'] },
