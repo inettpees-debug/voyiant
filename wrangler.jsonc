@@ -1,5 +1,5 @@
 // Cloudflare Workers (static assets) – Konfiguration für die APP.
-// Name "voyiant" = der Worker, an dem das Git-verbundene Cloudflare-Projekt
+// Name "voyiant-app" = der Worker, an dem das Git-verbundene Cloudflare-Projekt
 // hängt (Workers Builds deployt auf diesen Namen; Domain app.voyiant.com).
 // War warum explizit: wrangler deploy ohne Config versucht eine Vite-Auto-
 // Integration (braucht Vite >= 6, die App läuft auf 5.x). Mit dieser Datei
@@ -7,7 +7,7 @@
 // Dashboard: Git-Projekt mit Root-Verzeichnis / (Repo-Wurzel),
 // Build `npm run build`, Deploy `npx wrangler deploy`.
 {
-  "name": "voyiant",
+  "name": "voyiant-app",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
