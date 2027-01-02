@@ -182,7 +182,8 @@ betaRouter.get('/confirm/:token', (req, res) => {
     .prepare("SELECT id FROM beta_signups WHERE token = ? AND status = 'pending'")
     .get(token) as { id: string } | undefined
   if (row) {
-    db.prepare("UPDATE beta_signups SET status = 'confirmed', status_at = ?, token = NULL WHERE id = ?").run(
+    // Token bleibt bestehen: der Abmeldelink derselben Mail braucht ihn noch.
+    db.prepare("UPDATE beta_signups SET status = 'confirmed', status_at = ? WHERE id = ?").run(
       nowIso(),
       row.id,
     )

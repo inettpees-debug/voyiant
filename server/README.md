@@ -20,10 +20,11 @@ Env: `PORT` (8787) · `DATA_DIR` (`server/data/`, SQLite-Datei `plan-me-travel.s
 Wert startet der Server mit unsicherem Dev-Default und Warnt im Log) ·
 `CORS_ORIGINS` (Komma-Liste; Default: localhost:5173 + localhost:4173 für dev –
 Produktion auf der VM: `https://voyiant.com,https://www.voyiant.com,https://app.voyiant.com`,
-s. `deploy/SETUP.md`). **Kein `trust proxy`**: api.voyiant.com bleibt bei
-Cloudflare DNS-only – `req.ip` ist die echte Client-IP, der Beta-Rate-Limiter
-funktioniert ungefiltert. Bewusst NICHT gesetzt; bei einem späteren Wechsel auf
-Cloudflare-Proxy (orange) muss `trust proxy` mit dem Proxy-Setup kommen.
+s. `deploy/SETUP.md`). **`trust proxy` = `loopback`**: Caddy läuft auf
+derselben VM und reicht die Client-IP per `X-Forwarded-For` weiter, `req.ip` ist
+damit die echte Client-IP (Beta-Rate-Limiter). api.voyiant.com bleibt bei
+Cloudflare DNS-only; bei einem späteren Wechsel auf Cloudflare-Proxy (orange)
+müssen auch dessen IP-Bereiche vertraut werden.
 
 ## Endpunkte
 
@@ -76,8 +77,7 @@ minimal: **keine IP, kein Tracking** (DSGVO-Linie des Projekts).
   die Scores (Datensparsamkeit); defekte Zeilen werden übersprungen. Tests: `npm run test`.
 - **Bewusst offen (Deployment-TODO):** Rate-Limiting auf `/auth`
   (für `/beta/signup` existiert ein minimales In-Memory-Limit – s. oben, kein
-  Ersatz für Proxy-Limiting; hinter einem Proxy zählt zudem `req.ip` falsch,
-  bis `app.set('trust proxy')` mit dem Hosting konfiguriert ist), E-Mail-
+  Ersatz für Proxy-Limiting), E-Mail-
   Verifizierung (kommt mit B3), TLS/Terminierung (Caddy/Cloudflare beim Hosting).
 
 ## Migrationspfad zu Postgres

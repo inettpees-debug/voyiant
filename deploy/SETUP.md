@@ -48,10 +48,15 @@ mit ungeprüften Texten.
 Per SSH auf die VM (`ssh root@<VM-IP>`):
 
 ```bash
-# Node 22 + Caddy (offizielle Paketquellen)
+# Node 24 + Caddy (offizielle Paketquellen)
 apt update && apt install -y curl ca-certificates
-curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt install -y nodejs
-apt install -y debian-keyring debian-archive-keyring apt-transport-https caddy git sqlite3
+curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt install -y nodejs
+apt install -y debian-keyring debian-archive-keyring apt-transport-https gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
+chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg /etc/apt/sources.list.d/caddy-stable.list
+# build-essential: better-sqlite3 wird bei npm ci auf der VM kompiliert
+apt update && apt install -y caddy git sqlite3 build-essential
 
 # Code (read-only reicht; deployed wird aus dem Build)
 useradd -m -s /bin/bash voyiant
@@ -108,7 +113,7 @@ EOF
 DNS → Record hinzufügen: **A `api` → `<VM-IP>`** – als **DNS-only**
 (graue Wolke!). Grund: Caddy braucht direkte Let's-Encrypt-Anfragen, und der
 Server zählt `req.ip` selbst (Rate-Limit) – ein Cloudflare-Proxy würde beides
-kaputtmachen, solange kein `trust proxy` konfiguriert ist.
+kaputtmachen, weil `trust proxy` nur dem lokalen Caddy vertraut (`loopback`).
 
 ## 5. Backups: lokal (VM-Cron) + außerhalb (Litestream → R2)
 
