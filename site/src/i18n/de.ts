@@ -314,7 +314,15 @@ export const de = {
     'Deine gespeicherten Reisen liegen serverseitig und zusätzlich lokal in deinem Browser. Ohne Konto bleibt alles nur lokal bei dir.',
   privBetaH: 'Beta-Anmeldung (Website)',
   privBetaP:
-    'Das Beta-Formular speichert Vorname, E-Mail-Adresse, Reiseart und den WHU-Haken. Wir speichern keine IP-Adressen und verknüpfen die Anmeldung mit nichts anderem.',
+    'Das Beta-Formular speichert Vorname, E-Mail-Adresse, Reiseart und den WHU-Haken. Wir speichern keine IP-Adressen in der Datenbank und verknüpfen die Anmeldung mit nichts anderem. Zum Schutz vor Missbrauch zählt der Server Anmeldungen pro IP-Adresse, aber nur vorübergehend im Arbeitsspeicher.',
+  privBetaP2:
+    'Nach der Anmeldung bekommst du eine E-Mail, in der du deine Adresse bestätigst. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit über den Abmeldelink in der E-Mail oder per Nachricht an uns widerrufen.',
+  // Entwurf – TODO Inett prüfen (Dienstleister, AV-Verträge, kein Rechtsrat)
+  privProcessorsH: 'Dienstleister (Server und E-Mail)',
+  privProcessorsP1:
+    'Unser Server steht in Deutschland bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. Dort liegen Konten, gespeicherte Reisen und Beta-Anmeldungen.',
+  privProcessorsP2:
+    'E-Mails zur Beta verschicken wir über Brevo, 17 rue de Salneuve, 75017 Paris, Frankreich. Brevo erhält dafür deinen Vornamen, deine E-Mail-Adresse und den Inhalt der E-Mail.',
   privLocalH: 'Speicher in deinem Browser',
   privLocalP:
     'Einstellungen, Reisen und Anmelde-Status liegen in deinem Browser (localStorage: plan-me-travel-v1, plan-me-travel-refresh-v1, voyiant-site-lang). Du kannst sie jederzeit über die Browser-Einstellungen löschen.',
